@@ -3,11 +3,11 @@
     "id": "sara",
     "group": "studio",
     "name": "SARA",
-    "summary": "Built a hackathon winner that became Fluidkey’s recovery tool",
-    "intro": "Fluidkey gave users a fresh address for each payment, which made finding their funds difficult if they lost access to the app. I built SARA to recover those funds. It won a hackathon and became Fluidkey’s official recovery tool.",
+    "summary": "Built the prototype Fluidkey adopted for account recovery",
+    "intro": "Fluidkey protected privacy by generating a fresh address for each payment. I built SARA so users who lost access to the app could recover funds across those addresses. The prototype won a hackathon and became Fluidkey’s official recovery tool.",
     "impact": [
-      ["Searched many addresses at once.", "Checking addresses one by one took too long. I queued lookups and ran up to 30 at a time, spacing out requests to avoid overloading the service."],
-      ["Made long searches easier to follow.", "Some addresses took longer to check than others. I showed progress as each lookup finished and kept the results in their original order."]
+      ["Balanced recovery speed with service limits.", "I ran up to 30 address checks in parallel and paced new requests to avoid overwhelming the service."],
+      ["Made recovery progress visible.", "I showed progress as each lookup finished and kept results in a consistent order, even when responses arrived out of sequence."]
     ],
     "links": [["View SARA on GitHub", "https://github.com/shahnami/sara"], ["Fluidkey’s recovery guide", "https://docs.fluidkey.com/readme/recovery/"]]
   },
@@ -15,11 +15,11 @@
     "id": "maestro",
     "group": "studio",
     "name": "Maestro",
-    "summary": "Built a desktop app that traced engineering decisions to their sources",
-    "intro": "I built Maestro so engineers could find the reasoning behind a code change, even when the discussion spanned GitHub, project boards and team conversations.",
+    "summary": "Connected engineering decisions to the discussions behind them",
+    "intro": "A code change often captured what a team decided, while the reasoning stayed buried in conversations and project boards. I built Maestro, a desktop app that brought those discussions together with GitHub activity.",
     "impact": [
-      ["Preserved the history of a decision.", "When plans changed, I linked each new decision to the one it replaced. Engineers could see both the original reasoning and what changed."],
-      ["Made AI answers easier to check.", "I gave assistants read-only access to the same records engineers saw in the desktop app, so people could verify an answer against the original discussion."]
+      ["Preserved the history behind a change.", "I linked each revised decision to the one it replaced, so engineers could reconstruct how a plan evolved and why."],
+      ["Made AI answers verifiable.", "I gave assistants read-only access to the same records engineers used. That let the team check an answer against the original discussion."]
     ],
     "links": []
   },
@@ -28,10 +28,10 @@
     "group": "studio",
     "name": "Kshana",
     "summary": "Built a Hindu calendar for planning observances and travel",
-    "intro": "I built Kshana as a digital Panchang, a Hindu calendar that helped people choose when to hold a ceremony, observe a festival or travel.",
+    "intro": "I built Kshana, a digital Panchang that translated astronomical calculations into local timings for Hindu ceremonies, festivals and travel.",
     "impact": [
-      ["Showed when a lunar day changed.", "A lunar day could end halfway through the afternoon. I used the positions of the Sun and Moon to calculate its start and end in local time."],
-      ["Simplified departure planning.", "Travellers had to interpret several calendar entries to choose a time to leave. I brought traditional travel guidance into a single planner."]
+      ["Calculated local lunar timings.", "A lunar day could end mid-afternoon. I used the positions of the Sun and Moon to calculate when each lunar day began and ended."],
+      ["Brought travel guidance into the calendar.", "I combined traditional guidance with daily timings in a departure planner so travellers could choose when to leave without cross-referencing several entries."]
     ],
     "links": [["Open Kshana", "https://kshana.thirdorigin.io/"]]
   },
@@ -39,11 +39,11 @@
     "id": "lyrivo",
     "group": "studio",
     "name": "Lyrivo",
-    "summary": "Created karaoke for people who couldn’t read the original lyrics",
-    "intro": "I built Lyrivo to help listeners sing along in languages they couldn’t read. They could start with a song title or a Spotify or YouTube link.",
+    "summary": "Paired phonetic lyrics with vocals for multilingual karaoke",
+    "intro": "I built Lyrivo so listeners could sing along to songs written in unfamiliar scripts. They could start with a song title or a Spotify or YouTube link.",
     "impact": [
-      ["Made pronunciation visible.", "A translation explained what a line meant but left singers guessing how it sounded. I placed phonetic spellings beside the original lyrics and translation."],
-      ["Helped singers keep up.", "It was easy to lose your place in a fast verse. I synchronised each word with the vocals so singers could follow the timing as they listened."]
+      ["Connected pronunciation with meaning.", "A translation alone left singers guessing how a line sounded. I displayed the original lyrics alongside phonetic spellings and a translation."],
+      ["Matched lyrics to the performance.", "Fast verses made whole lines difficult to follow. I synchronised each word with the vocals so singers could hear and see the timing together."]
     ],
     "links": []
   },
@@ -51,11 +51,11 @@
     "id": "gist",
     "group": "studio",
     "name": "Gist",
-    "summary": "Turned research into podcasts with traceable sources",
-    "intro": "I built Gist for people who wanted to listen to research and still be able to check what they heard. Listeners could start with a topic, a link or a document.",
+    "summary": "Linked podcast claims to the research behind them",
+    "intro": "I built Gist to turn topics, articles and documents into narrated podcasts. I wanted listeners to be able to follow an argument by ear and still check the evidence behind it.",
     "impact": [
-      ["Adapted research for listening.", "Dense articles were hard to follow when read aloud. I built a process that turned the main findings into a podcast script before narration."],
-      ["Made individual claims easy to check.", "A reading list left listeners searching for a specific fact. I kept each claim linked to its source from the research stage through the finished episode."]
+      ["Adapted research for audio.", "Dense articles were difficult to follow when read aloud. I built a workflow that distilled the research into a podcast script before narration."],
+      ["Kept evidence attached to each claim.", "I carried citations from research through scripting so listeners could go straight from a point in the episode to its original source."]
     ],
     "links": []
   },
@@ -63,11 +63,11 @@
     "id": "babel",
     "group": "studio",
     "name": "Babel",
-    "summary": "Built a scanner that explained product ingredients during pregnancy",
-    "intro": "I built Babel to help people understand unfamiliar ingredients on product labels during pregnancy.",
+    "summary": "Built an iOS app that explained product labels during pregnancy",
+    "intro": "I designed Babel for shoppers who wanted to understand unfamiliar ingredients during pregnancy. The iOS app combined label scanning with explanations tailored to the shopper’s trimester.",
     "impact": [
-      ["Replaced one-by-one searches.", "Looking up every ingredient took time in a shop. I built a scanner that accepted a product or its full ingredient list in one go."],
-      ["Put ingredient names in context.", "I used AI to explain unfamiliar terms in plain language and tailored the explanations to the shopper’s trimester, helping them prepare questions for their clinician."]
+      ["Simplified in-store research.", "I designed the scanner to accept a product or its full ingredient list, so shoppers could review the label in one pass."],
+      ["Put technical terms in context.", "I used AI to explain ingredients in plain language so shoppers could identify specific questions to discuss with a clinician."]
     ],
     "links": [["View BabelScan on the App Store", "https://apps.apple.com/app/babelscan/id6758505599"]]
   }
