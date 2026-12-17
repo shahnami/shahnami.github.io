@@ -97,7 +97,10 @@ for route,(title,body) in pages.items():
     output.parent.mkdir(exist_ok=True,parents=True)
     template=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | nami.sh</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://nami.sh/{route}"><link rel="stylesheet" href="@/site.css"><script src="@/site.js" defer></script></head>
+<title>{esc(title)} | nami.sh</title>
+<link rel="icon" href="@/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" href="@/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="canonical" href="https://nami.sh/{route}"><link rel="stylesheet" href="@/site.css"><script src="@/site.js" defer></script></head>
 <body><div class="ns"><div class="wrap">{header(route)}<main>{body}</main>{footer}</div></div></body></html>'''
     output.write_text(template.replace('@/', '/').replace('/index.html"', '/"'))
 for file in ['site.css','site.js']:

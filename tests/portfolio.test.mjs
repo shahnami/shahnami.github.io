@@ -26,7 +26,8 @@ test('each page has a CV link, canonical URL and working internal links', () => 
     assert.ok(html.includes('href="https://cv.nami.sh/"'))
     assert.ok(html.includes('rel="canonical" href="https://nami.sh' + route + '"'))
     assert.doesNotMatch(html, /GITHUB_TOKEN|CONTRIBUTIONS_GH_TOKEN|Bearer\s+gh[ps]_/)
-    for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      const path = new URL(href, 'https://nami.sh').pathname
       assert.ok(statSync('dist' + path + (path.endsWith('/') ? 'index.html' : '')).isFile())
     }
   }
@@ -44,4 +45,12 @@ test('wave keeps its controls and one accent strand', () => {
   assert.equal(home.match(/class="thread"/g)?.length, 1)
   assert.match(home, /aria-label="Pause wave"/)
   assert.match(read('dist/site.js'), /prefers-reduced-motion/)
+})
+
+test('the favicon matches the navigation wave', () => {
+  const wave = page('/').match(/class="brand".*?<path d="([^"]+)"/)[1]
+  assert.ok(read('dist/favicon.svg').includes('d="' + wave + '"'))
+  for (const format of ['svg', 'ico']) {
+    assert.ok(page('/').includes('rel="icon" href="/favicon.' + format))
+  }
 })
