@@ -1,54 +1,47 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-const html=await readFile('index.html','utf8');
-const page=await readFile('cv.html','utf8');
-const js=await readFile('src/scripts/projects-and-routing.js','utf8');
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, statSync } from 'node:fs'
 
-test('major portfolio sections retained',()=>{
-  for(const marker of ['Building systems with','Work,','Beyond the','Security','Builder', 'meaningful.','gh-graph'])
-    assert.ok(html.includes(marker),`Missing ${marker}`);
-});
-test('all four case studies retain their individual content',()=>{
-  for(const id of ['monitor','relayer','solver','lending'])
-    assert.ok(js.includes(`id:'${id}'`),`Missing project ${id}`);
-});
-test('printable CV is linked and anonymized',()=>{
-  assert.ok(html.includes('href="/cv/"'));
-  assert.ok(page.includes('Print / Save as PDF'));
-  assert.ok(page.includes('University of Warwick'));
-  assert.ok(!/\bAscend\b/i.test(page));
-});
-test('semantically named scroll art and visible sources',()=>{
-  assert.ok(html.includes('work-note'));
-  assert.ok(html.includes('roots-art'));
-  assert.ok(html.includes('idea-circles'));
-  assert.ok(html.includes('twilight-scene'));
-  assert.ok(html.includes('shell-typed'));
-  assert.ok(js.includes('Ethereum Foundation'));
-  assert.ok(!html.includes('id="case-story"'));
-  assert.ok(!js.includes('renderCaseStory'));
-  assert.ok(js.includes('contribution-list'));
-});
-test('cv routes share one anonymized resume', async ()=>{
-  const standalone = await readFile('public/cv/index.html','utf8');
-  const article = (source) => source.match(/<article[\s\S]*?<\/article>/g).find((block)=>block.includes('cv-paper'));
-  const text = (source) => article(source).replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-  assert.equal(text(standalone), text(page));
-  assert.equal(text(html), text(page));
-  for (const source of [html, page, standalone]) {
-    assert.ok(!/\bAscend\b/i.test(source));
-    assert.ok(source.includes('Institutional Lending Platform'));
-    assert.ok(source.includes('/favicon.ico'));
+const read = path => readFileSync(path, 'utf8')
+const projects = ['projects', 'studio'].flatMap(file => JSON.parse(read('src/' + file + '.json')))
+const routes = projects.map(p => '/' + p.group + '/' + p.id + '/')
+const page = route => read('dist' + route + 'index.html')
+
+test('all project pages have distinct routes, context and impact', () => {
+  assert.equal(new Set(routes).size, projects.length)
+  for (const [i, route] of routes.entries()) {
+    const html = page(route)
+    assert.ok(page('/work/').includes('href="' + route + '"'))
+    assert.ok(html.includes(projects[i].intro))
+    assert.ok([2, 3].includes(html.match(/<li>/g)?.length))
+    assert.doesNotMatch(html, /\bAscend\b|github\.com\/[^"]+\/(commit|pull)\//i)
+    for (const [, url] of projects[i].links) assert.ok(html.includes('href="' + url + '"'))
   }
-});
-test('github credentials stay out of the browser bundle', async ()=>{
-  const calendar = await readFile('src/scripts/github-calendar.js','utf8');
-  const motion = await readFile('src/scripts/semantic-motion.js','utf8');
-  for (const source of [html, calendar, motion, js]) {
-    assert.ok(!source.includes('GITHUB_TOKEN'));
-    assert.ok(!source.includes('CONTRIBUTIONS_GH_TOKEN'));
-    assert.ok(!/Bearer\s+gh[ps]_/.test(source));
+})
+
+test('each page has a CV link, canonical URL and working internal links', () => {
+  assert.equal(read('dist/CNAME').trim(), 'nami.sh')
+  for (const route of ['/', '/work/', '/studio/', '/about/', ...routes]) {
+    const html = page(route)
+    assert.ok(html.includes('href="https://cv.nami.sh/"'))
+    assert.ok(html.includes('rel="canonical" href="https://nami.sh' + route + '"'))
+    assert.doesNotMatch(html, /GITHUB_TOKEN|CONTRIBUTIONS_GH_TOKEN|Bearer\s+gh[ps]_/)
+    for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      assert.ok(statSync('dist' + path + (path.endsWith('/') ? 'index.html' : '')).isFile())
+    }
   }
-  assert.ok(calendar.includes('Illustrative calendar'));
-});
+})
+
+test('legacy CV links open the reviewed PDF', () => {
+  for (const path of ['cv/index.html', 'cv.html']) {
+    assert.ok(read('dist/' + path).includes('url=/nami-shah-cv.pdf'))
+  }
+  assert.deepEqual(readFileSync('dist/nami-shah-cv.pdf'), readFileSync('public/nami-shah-cv.pdf'))
+})
+
+test('wave keeps its controls and one accent strand', () => {
+  const home = page('/')
+  assert.equal(home.match(/class="thread"/g)?.length, 1)
+  assert.match(home, /aria-label="Pause wave"/)
+  assert.match(read('dist/site.js'), /prefers-reduced-motion/)
+})

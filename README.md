@@ -1,32 +1,18 @@
 # nami.sh
 
-Personal site for Nami Shah. Vite builds a static GitHub Pages site: the editorial portfolio, four project case studies, and a one-page ATS-friendly CV.
+Nami Shah's portfolio and one-page CV. The site uses static HTML, CSS and JavaScript, with a Python 3.9+ build script. Node 22 runs the tests.
 
-## Develop
+## Development
 
-```bash
-npm install
-npm run dev
-```
+Run `npm ci` and `npm run dev` to build and preview at http://127.0.0.1:5173/.
+Run `npm run build` after edits. Edit the project entries in `src/projects.json` and `src/studio.json`. The templates are in `src/build.py`.
 
-Open http://127.0.0.1:5173/. The print CV is at `/cv/` and `/cv.html`. Until `public/data/github-contributions.json` exists, the hero calendar is labeled as illustrative.
+## CV
 
-## Checks
+Pages serves the reviewed file in `public/nami-shah-cv.pdf`. Cloudflare redirects https://cv.nami.sh/ to https://nami.sh/nami-shah-cv.pdf. The old CV URLs also open this file.
 
-```bash
-npm test
-npm run build
-npx playwright install chromium
-npm run pdf
-npm run pdf:verify
-```
+To edit the CV, update `scripts/cv.py`. Run `npm run pdf` with a Python environment containing ReportLab 4.4.10. The reviewed layout uses Arial on macOS. The Helvetica fallback may wrap differently. Inspect the regenerated PDF and commit it with the source.
 
-`npm run pdf` writes `dist/nami-shah-cv.pdf` and a dev copy in `public/`. The public copy is gitignored and regenerated in CI before deploy.
+## Deployment
 
-## Contributions
-
-`scripts/generate-github-contributions.mjs` queries GitHub's GraphQL `contributionsCollection` during the Actions build and writes `public/data/github-contributions.json`. The token is only present in that job. If `github.token` cannot read the public calendar, set the repository secret `CONTRIBUTIONS_GH_TOKEN` to a fine-grained PAT with public read access. A failed fetch still deploys, and the page labels the sample calendar.
-
-## Deploy
-
-Pushes to `master` run `.github/workflows/deploy.yml` (`npm ci`, tests, contribution snapshot, build, PDF check, GitHub Pages). A daily schedule refreshes the calendar. `CNAME` is `nami.sh`.
+Run `npm test` to build the site, check local links and verify the PDF text and page size. Pushing to `master` runs these checks and deploys only `dist/` to GitHub Pages.
