@@ -3,11 +3,13 @@
     "id": "sara",
     "group": "studio",
     "name": "SARA",
-    "summary": "Built the prototype Fluidkey adopted for account recovery",
-    "intro": "Fluidkey protected privacy by generating a fresh address for each payment. I built SARA so users who lost access to the app could recover funds across those addresses. The prototype won a hackathon and became Fluidkey’s official recovery tool.",
+    "context": ["Independent project", "Hackathon winner", "Open source"],
+    "summary": "Built the recovery tool adopted by Fluidkey",
+    "intro": "Fluidkey protected privacy by giving users a fresh address for each payment. That made recovery difficult if someone lost access to the app. I built SARA at a hackathon to give users an independent way to recover their funds.",
     "impact": [
-      ["Balanced recovery speed with service limits.", "I ran up to 30 address checks in parallel and paced new requests to avoid overwhelming the service."],
-      ["Made recovery progress visible.", "I showed progress as each lookup finished and kept results in a consistent order, even when responses arrived out of sequence."]
+      ["Recovered accounts across multiple addresses.", "I used Fluidkey’s open-source library to reconstruct payment addresses and check their balances without relying on the main app."],
+      ["Balanced search speed with reliability.", "I ran up to 30 address checks at once and paced new requests to reduce the risk of hitting provider limits."],
+      ["Won the hackathon.", "Fluidkey then adopted SARA as its official recovery interface and documented it for users."]
     ],
     "links": [["View SARA on GitHub", "https://github.com/shahnami/sara"], ["Fluidkey’s recovery guide", "https://docs.fluidkey.com/readme/recovery/"]]
   },
@@ -15,7 +17,8 @@
     "id": "maestro",
     "group": "studio",
     "name": "Maestro",
-    "summary": "Connected engineering decisions to the discussions behind them",
+    "context": ["Third Origin", "Desktop app", "Rust"],
+    "summary": "Traced engineering decisions back to code and conversations",
     "intro": "A code change often captured what a team decided, while the reasoning stayed buried in conversations and project boards. I built Maestro, a desktop app that brought those discussions together with GitHub activity.",
     "impact": [
       ["Preserved the history behind a change.", "I linked each revised decision to the one it replaced, so engineers could reconstruct how a plan evolved and why."],
@@ -27,6 +30,7 @@
     "id": "kshana",
     "group": "studio",
     "name": "Kshana",
+    "context": ["Third Origin", "Web app"],
     "summary": "Built a Hindu calendar for planning observances and travel",
     "intro": "I built Kshana, a digital Panchang that translated astronomical calculations into local timings for Hindu ceremonies, festivals and travel.",
     "impact": [
@@ -39,6 +43,7 @@
     "id": "lyrivo",
     "group": "studio",
     "name": "Lyrivo",
+    "context": ["Third Origin", "Music and language"],
     "summary": "Paired phonetic lyrics with vocals for multilingual karaoke",
     "intro": "I built Lyrivo so listeners could sing along to songs written in unfamiliar scripts. They could start with a song title or a Spotify or YouTube link.",
     "impact": [
@@ -51,6 +56,7 @@
     "id": "gist",
     "group": "studio",
     "name": "Gist",
+    "context": ["Third Origin", "Audio and research"],
     "summary": "Linked podcast claims to the research behind them",
     "intro": "I built Gist to turn topics, articles and documents into narrated podcasts. I wanted listeners to be able to follow an argument by ear and still check the evidence behind it.",
     "impact": [
@@ -63,6 +69,7 @@
     "id": "babel",
     "group": "studio",
     "name": "Babel",
+    "context": ["Third Origin", "iOS", "App Store"],
     "summary": "Built an iOS app that explained product labels during pregnancy",
     "intro": "I designed Babel for shoppers who wanted to understand unfamiliar ingredients during pregnancy. The iOS app combined label scanning with explanations tailored to the shopper’s trimester.",
     "impact": [

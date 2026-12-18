@@ -24,6 +24,9 @@ test('each page has a CV link, canonical URL and working internal links', () => 
   for (const route of ['/', '/work/', '/studio/', '/about/', ...routes]) {
     const html = page(route)
     assert.ok(html.includes('href="https://cv.nami.sh/"'))
+    assert.match(html, /<footer>.*linkedin.com\/in\/namis/)
+    assert.doesNotMatch(html, /[↗→←]/u)
+    assert.match(html, /<svg class="arrow/)
     assert.ok(html.includes('rel="canonical" href="https://nami.sh' + route + '"'))
     assert.doesNotMatch(html, /GITHUB_TOKEN|CONTRIBUTIONS_GH_TOKEN|Bearer\s+gh[ps]_/)
     for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
@@ -43,7 +46,8 @@ test('legacy CV links open the reviewed PDF', () => {
 test('wave keeps its controls and one accent strand', () => {
   const home = page('/')
   assert.equal(home.match(/class="thread"/g)?.length, 1)
-  assert.match(home, /aria-label="Pause wave"/)
+  assert.doesNotMatch(home, /Pause wave|class="motion"/)
+  assert.match(home, /Send a ripple through the wave/)
   assert.match(read('dist/site.js'), /prefers-reduced-motion/)
 })
 
@@ -52,5 +56,15 @@ test('the favicon matches the navigation wave', () => {
   assert.ok(read('dist/favicon.svg').includes('d="' + wave + '"'))
   for (const format of ['svg', 'ico']) {
     assert.ok(page('/').includes('rel="icon" href="/favicon.' + format))
+  }
+})
+
+test('leadership and lending results keep their context', () => {
+  assert.match(page('/'), /Development Manager at OpenZeppelin/)
+  assert.match(page('/about/'), /now part of S&amp;P Global Ratings/)
+  assert.match(page('/about/'), /up to three engineers/)
+  assert.match(page('/work/lending/'), /benchmark with three facilities.*82 to 7.*3.5 seconds to under 300 ms/)
+  for (const route of ['/', '/work/', '/about/', ...routes]) {
+    assert.doesNotMatch(page(route), /engineering manager|(?:RPC|query) costs/i)
   }
 })

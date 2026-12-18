@@ -5,12 +5,13 @@ const buf = await readFile('dist/nami-shah-cv.pdf');
 const pdf = await getDocumentProxy(new Uint8Array(buf));
 const { totalPages, text } = await extractText(pdf, {mergePages:true});
 const required = [
-  'Nami Shah', 'cv@nami.sh', 'Summary', 'Experience', 'OpenZeppelin',
-  'Development Manager Jul 2025 - Present', 'Lead Developer Jan 2024 - Jul 2025',
+  'Nami Shah', 'Development Manager', 'cv@nami.sh', 'Summary', 'Experience', 'OpenZeppelin', 'S&P Global Ratings',
+  'Development Manager Jul 2025 - Present', 'up to three engineers', 'institutional lending platform',
+  'Lead Developer Jan 2024 - Jul 2025', 'OpenZeppelin Monitor',
   'Senior Developer Jan 2022 - Jan 2024', 'Full Stack Ethereum Developer Jul 2021 - Jan 2022',
   'Third Origin Dec 2025 - Present', 'MWR InfoSecurity', 'App Maven', 'Accenture', 'The Security Factory',
-  'Selected Projects', 'OpenZeppelin Monitor', 'OIF Solver', 'Institutional Lending Platform', 'Bitmine', 'SARA',
-  'Technical Skills', 'Education', 'University of Warwick', 'University College Howest', 'Certifications',
+  'Selected Projects', 'OIF Solver', 'Bitmine', 'OpenZeppelin Relayer', 'Midnight', 'SARA',
+  'Technical Skills', 'Leadership', 'Education', 'University of Warwick', 'University College Howest', 'Certifications',
   'Harvard Business School Online', 'CREST'
 ];
 const errors=[];

@@ -12,7 +12,6 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
 const wave = document.querySelector('.ns .wave')
 if (wave) {
   const pluck = wave.querySelector('.pluck')
-  const motion = wave.querySelector('.motion')
   const lines = Array.from(wave.querySelectorAll('.traces path'))
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let visible = false, paused = false, frame = 0, last = 0, time = 0
@@ -50,9 +49,6 @@ if (wave) {
   function update() {
     cancelAnimationFrame(frame)
     const still = paused || reduced.matches
-    wave.classList.toggle('paused', paused)
-    motion.hidden = reduced.matches
-    motion.setAttribute('aria-label', paused ? 'Play wave' : 'Pause wave')
     pluck.setAttribute('aria-label', still ? 'Change wave shape' : 'Send a ripple through the wave')
     if (still) pulse = 0
     if (!still && visible && !document.hidden) {
@@ -80,7 +76,13 @@ if (wave) {
     origin = event.detail ? (event.clientY - box.top) / box.height : 0.5
     pulse = time || 0.001
   })
-  motion.addEventListener('click', () => { paused = !paused; update() })
+  pluck.setAttribute('aria-keyshortcuts', 'Escape')
+  pluck.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.repeat && !reduced.matches) {
+      paused = !paused
+      update()
+    }
+  })
   reduced.addEventListener('change', update)
   document.addEventListener('visibilitychange', update)
   new IntersectionObserver(([entry]) => {

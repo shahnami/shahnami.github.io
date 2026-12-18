@@ -1,5 +1,6 @@
 """Generate the one-page portfolio CV with ReportLab. Run from the workspace root."""
 from pathlib import Path
+from argparse import ArgumentParser
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
@@ -7,7 +8,13 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import simpleSplit
 
-pdf = Path('public/nami-shah-cv.pdf')
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('--fintech',action='store_true',help='Produce the financial infrastructure edition for applications.')
+parser.add_argument('--output',type=Path)
+args = parser.parse_args()
+fintech = args.fintech
+focus = 'Financial' if fintech else 'Blockchain'
+pdf = args.output or Path('nami-shah-fintech.pdf' if fintech else 'public/nami-shah-cv.pdf')
 pdf.parent.mkdir(parents=True, exist_ok=True)
 fontdir = Path('/System/Library/Fonts/Supplemental')
 regular, bold = 'Helvetica', 'Helvetica-Bold'
@@ -17,7 +24,7 @@ if (fontdir / 'Arial.ttf').exists():
     regular, bold = 'NS', 'NSBold'
 c = Canvas(str(pdf), pagesize=A4, pageCompression=1, invariant=1)
 c.setAuthor('Nami Shah')
-c.setTitle('Nami Shah - Engineering Leadership | Blockchain Infrastructure and Security')
+c.setTitle(f'Nami Shah - Development Manager | {focus} Infrastructure and Security')
 w,h = A4
 margin = 37
 width = w - 2*margin
@@ -110,7 +117,7 @@ def project(name, text, href=None):
 
 put('Nami Shah',font=bold,size=27,color=ink)
 y -= 20
-put('Engineering Manager  |  Blockchain Infrastructure & Security',font=bold,size=12,color=accent)
+put(f'Development Manager  |  {focus} Infrastructure & Security',font=bold,size=12,color=accent)
 y -= 17
 contact = 'Dubai, UAE'
 for label,url in [('cv@nami.sh','mailto:cv@nami.sh'),('nami.sh','https://nami.sh'),('github.com/shahnami','https://github.com/shahnami'),('linkedin.com/in/namis','https://linkedin.com/in/namis')]:
@@ -121,35 +128,52 @@ for label,url in [('cv@nami.sh','mailto:cv@nami.sh'),('nami.sh','https://nami.sh
 put(contact,size=9.7)
 y -= 17
 section('Summary')
-line('Engineering manager with 9+ years in cybersecurity and software development. Led the design and delivery of blockchain infrastructure for financial institutions and open-source projects at OpenZeppelin.')
+if fintech:
+    line('Development Manager with 9+ years in cybersecurity and software development. Earned three promotions in four years at OpenZeppelin. Led delivery of institutional lending software and built controls for tokenised deposits.')
+else:
+    line('Development Manager with 9+ years in cybersecurity and software development. Earned three promotions in four years at OpenZeppelin and led delivery of financial infrastructure and open-source security tools.')
 section('Experience')
-put('OpenZeppelin',font=bold,size=11.2,color=ink)
+end = put('OpenZeppelin',font=bold,size=11.2,color=ink)
+put(' (now part of S&P Global Ratings)',end,size=10,color=grey)
 y -= 16
 group_indent = 11
+def achievement(s,link=None):
+    if link:
+        label,url=link
+        x=margin+group_indent+11+pdfmetrics.stringWidth(s[:s.index(label)],regular,10)
+        end=x+pdfmetrics.stringWidth(label,regular,10)
+        assert end < w-margin
+        c.linkURL(url,(x,y-2,end,y+10),relative=0)
+    line(s,True,size=10,after=3.5,indent=group_indent)
 role('Development Manager','Jul 2025 - Present',indent=group_indent)
-line('Led an engineering team through the design and delivery of an institutional lending platform in partnership with a financial institution and smart contract engineers.',True,indent=group_indent)
-line('Optimised the platform’s blockchain data infrastructure, contributing to a 90% reduction in RPC costs.',True,indent=group_indent)
-line('Led multiple projects, working directly with clients to define requirements and set delivery priorities.',True,after=5,indent=group_indent)
+achievement('Led a team of up to three engineers across client projects. Directed architecture and delivery for an institutional lending platform, working with the client and smart contract engineers.')
 role('Lead Developer','Jan 2024 - Jul 2025',indent=group_indent)
+achievement('Led the design and development of OpenZeppelin Monitor, a multi-chain security platform built in Rust.',
+            ('OpenZeppelin Monitor','https://github.com/OpenZeppelin/openzeppelin-monitor'))
 role('Senior Developer','Jan 2022 - Jan 2024',indent=group_indent)
+achievement('Built deployment workflows and approval controls for smart contracts in OpenZeppelin Defender.')
 role('Full Stack Ethereum Developer','Jul 2021 - Jan 2022',indent=group_indent)
-line('Developed core transaction infrastructure for OpenZeppelin Defender and helped extend Relayer’s multi-chain support to the Midnight network.',True,after=5,indent=group_indent)
+achievement('Developed transaction and monitoring features for Defender, including token transfers and the Sentinel API.')
 role('Founder, Third Origin','Dec 2025 - Present')
-line('Founded a studio for consumer apps and developer tools. Provided technical consulting to OpenZeppelin.',True,after=5)
+line('Built independent products. Continued as Development Manager at OpenZeppelin on contract from January 2026.',True,after=4)
 role('Security Consultant, MWR InfoSecurity / F-Secure','Mar 2019 - Jun 2021')
-line('Led web, mobile and infrastructure security assessments and automated external attack surface discovery and open-source intelligence gathering.',True,after=5)
-role('Co-Founder & Managing Director, App Maven','Jul 2019 - Jul 2023')
-line('Co-founded a software consultancy and led product delivery, client strategy and financial operations.',True)
+line('Led web, mobile and infrastructure security assessments and automated attack surface discovery.',True,after=4)
+role('Co-Founder & Managing Director, App Maven (UK)','Jul 2019 - Jul 2023')
+line('Led web and mobile projects for startups and managed client relationships and finances at a two-person firm.',True)
 line('Earlier roles at Accenture and The Security Factory (2016-2017) covered security implementation and penetration testing.',size=9.4,color=grey)
 section('Selected Projects')
-project('OpenZeppelin Monitor', 'Led the architecture and development of an open-source, multi-chain monitoring platform in Rust, enabling configurable threat detection and real-time alerting across blockchain networks.', 'https://github.com/OpenZeppelin/openzeppelin-monitor')
-project('OIF Solver', 'Designed the initial architecture of a cross-chain settlement engine and coordinated OpenZeppelin’s engineering efforts with the Ethereum Foundation, addressing transaction reliability and recovery.', 'https://github.com/openintentsframework/oif-solver')
-project('Institutional Lending Platform', 'Designed the platform architecture and translated the institution’s compliance policies into eligibility checks for each lending pool.')
-project('Bitmine', 'Contributed to an open-source institutional tokenised deposits platform, developing infrastructure for ledger reconciliation, transaction integrity and operational monitoring.')
+project('OIF Solver', 'Designed a settlement engine for transfers across blockchains. Worked with the Ethereum Foundation on order fulfilment, duplicate payment checks and recovery after interruptions.' if fintech else
+        'Designed and prototyped a cross-chain settlement engine and coordinated OpenZeppelin’s engineering work with the Ethereum Foundation.', 'https://github.com/openintentsframework/oif-solver')
+project('Bitmine', 'Developed ledger reconciliation and monitoring for an open-source tokenised deposits platform. Added safeguards against duplicate credits and tested alerts for stalled processing.')
+project('OpenZeppelin Relayer', 'Helped extend transaction delivery and wallet synchronisation to the Midnight network.', 'https://github.com/OpenZeppelin/openzeppelin-relayer')
 project('SARA', 'Developed a hackathon-winning prototype that became Fluidkey’s official account recovery tool.', 'https://docs.fluidkey.com/readme/recovery/')
 section('Technical Skills')
+entry('Leadership','Engineering management, architecture, project estimation, scope negotiation, delivery planning')
 entry('Languages','Rust, TypeScript, Python, SQL')
-entry('Blockchain','Ethereum, EVM, Stellar, Solana, Midnight, smart contracts, event indexing, EIP-7683')
+if fintech:
+    entry('Financial systems','Institutional lending, tokenised deposits, ledger reconciliation, transaction monitoring')
+else:
+    entry('Blockchain','Ethereum, EVM, Stellar, Solana, Midnight, smart contracts, event indexing, EIP-7683')
 entry('Infrastructure','AWS (Lambda, ECS, KMS), Docker, Kubernetes, PostgreSQL, Redis, Argo CD, GitHub Actions')
 entry('Security','Penetration testing, threat modelling, access control, identity and KYC')
 section('Education')

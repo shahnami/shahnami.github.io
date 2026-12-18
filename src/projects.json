@@ -3,10 +3,11 @@
     "id": "lending",
     "group": "work",
     "name": "Institutional lending",
-    "summary": "Led delivery and helped cut blockchain query costs by 90%",
+    "context": ["OpenZeppelin", "Development Manager", "Institutional finance"],
+    "summary": "Led delivery and cut dashboard load time by over 90% in testing",
     "intro": "A financial institution wanted to offer loans through smart contracts. I led the engineering team from architecture through delivery of a platform where lenders could check their eligibility and track investments.",
     "impact": [
-      ["Helped cut blockchain query costs by 90%.", "I optimised how the platform accessed blockchain data across lending pools, reducing the volume of requests to paid infrastructure providers."],
+      ["Made the lending dashboard faster.", "I batched blockchain queries so the dashboard could load several credit facilities together. In a benchmark with three facilities, requests per page fell from 82 to 7 and load time dropped from 3.5 seconds to under 300 ms."],
       ["Translated lending policy into eligibility checks.", "I worked with the client and smart contract engineers to show lenders which approvals they still needed for each pool."],
       ["Kept portfolios accurate as ownership changed.", "Pool shares could change hands without a deposit or withdrawal. I incorporated those transfers into the platform’s calculation of each lender’s holdings."]
     ],
@@ -16,6 +17,7 @@
     "id": "bitmine",
     "group": "work",
     "name": "Bitmine",
+    "context": ["OpenZeppelin", "Developer", "Tokenised deposits"],
     "summary": "Developed reconciliation and monitoring for tokenised deposits",
     "intro": "Bitmine’s open-source platform let banks represent deposits as digital tokens. I developed infrastructure to reconcile blockchain transactions with bank records and detect processing failures.",
     "impact": [
@@ -29,12 +31,13 @@
     "id": "monitor",
     "group": "work",
     "name": "OpenZeppelin Monitor",
-    "summary": "Led development of multi-chain security monitoring in Rust",
-    "intro": "OpenZeppelin Monitor helped security teams detect unusual activity across blockchains. I led the architecture and development of this open-source Rust platform, which let teams define their own rules for real-time alerts.",
+    "context": ["OpenZeppelin", "Technical lead", "Rust", "Open source"],
+    "summary": "Led development of an open-source monitoring platform in Rust",
+    "intro": "Security teams needed a way to spot unusual activity across blockchains. I wrote the first version of OpenZeppelin Monitor in Rust and led its development into an open-source platform for real-time alerts.",
     "impact": [
-      ["Reduced network overhead.", "I designed Monitor to evaluate event records first and request full transaction details only when an alert required them."],
-      ["Kept concurrent checks reliable.", "Providers could return results out of order. I matched each response to its original request so checks could run in parallel on a shared connection."],
-      ["Enabled more precise alerts on Stellar.", "I used contract specifications to let teams monitor individual actions within a smart contract."]
+      ["Designed for multiple networks.", "Blockchains advanced at different speeds. I designed Monitor to track each network independently so one slow network wouldn’t hold up checks on others."],
+      ["Put alerts where teams already worked.", "I added email, Telegram, Discord and webhook integrations so security teams could route alerts into their existing incident response workflows."],
+      ["Reduced unnecessary requests.", "I changed how Monitor evaluated transactions so it only requested a full receipt when an alert needed information missing from the event record."]
     ],
     "links": [["View Monitor on GitHub", "https://github.com/OpenZeppelin/openzeppelin-monitor"]]
   },
@@ -42,8 +45,9 @@
     "id": "solver",
     "group": "work",
     "name": "OIF Solver",
-    "summary": "Designed a cross-chain solver and coordinated work with the Ethereum Foundation",
-    "intro": "The Open Intents Framework let users exchange assets across blockchains. I designed the initial architecture of the engine that fulfilled those orders and coordinated OpenZeppelin’s engineering work with the Ethereum Foundation.",
+    "context": ["OpenZeppelin", "Architecture and delivery", "Rust", "Open source"],
+    "summary": "Prototyped the solver and coordinated with the Ethereum Foundation",
+    "intro": "The Open Intents Framework let people exchange assets across blockchains. I designed the solver that fulfilled those orders, built the initial proof of concept and coordinated OpenZeppelin’s work with the Ethereum Foundation.",
     "impact": [
       ["Protected against duplicate payments.", "The same order could arrive through an app and the blockchain. I checked both sources against a common order history to prevent a second payment."],
       ["Recovered orders after interruptions.", "A transfer could settle while the solver was offline. I reconciled saved orders with blockchain records on restart so processing resumed from the last confirmed step."]
@@ -54,8 +58,9 @@
     "id": "relayer",
     "group": "work",
     "name": "OpenZeppelin Relayer",
+    "context": ["OpenZeppelin", "Contributor", "Midnight", "Open source"],
     "summary": "Helped extend transaction delivery to the Midnight network",
-    "intro": "OpenZeppelin Relayer handled transaction signing, submission and tracking for applications. I helped extend that infrastructure to Midnight, a network with different requirements for wallet synchronisation.",
+    "intro": "OpenZeppelin Relayer handled transaction signing, submission and tracking for applications. I helped extend the platform to Midnight, where a wallet needed an accurate view of the ledger before it could prepare a transaction.",
     "impact": [
       ["Prepared transactions against the latest ledger.", "A wallet could miss recent activity while offline. I helped integrate synchronisation into transaction preparation so the relayer could account for those changes before submission."],
       ["Made recovery tests reproducible.", "I used saved ledger snapshots to verify that an interrupted wallet resumed from its last update without waiting for a live network."]

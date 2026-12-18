@@ -9,7 +9,7 @@ out.mkdir(exist_ok=True,parents=True)
 items=sum([json.loads((base/file).read_text()) for file in ['projects.json','studio.json']],[])
 projects={p['id']:p for p in items}
 assert len(projects)==len(items)
-featured=['lending','monitor','sara','bitmine']
+featured=['lending','monitor','solver','sara']
 icons={
 'lending':'<path d="m2 11 16-8 16 8-16 8zM2 18l16 8 16-8M2 25l16 8 16-8"/>',
 'monitor':'<circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="5"/><path d="M18 18 31 5"/>',
@@ -41,9 +41,12 @@ def wave():
     svg+='</g><path stroke="currentColor" opacity=".45" d="M93 68h11m-5.5-5.5v11M451 36h11m-5.5-5.5v11M159 277h11m-5.5-5.5v11M465 291h11m-5.5-5.5v11"/></svg>'
     return f'''<div class="wave">
 <button class="pluck" type="button" aria-label="Send a ripple through the wave" disabled>{svg}</button>
-<button class="motion" type="button" aria-label="Pause wave" hidden>
-<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/></svg>
-</button></div>'''
+</div>'''
+
+# Use paths so mobile browsers never replace navigation arrows with emoji.
+arrow = '<svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h16m-7-7 7 7-7 7"/></svg>'
+outward = arrow.replace('class="arrow"', 'class="arrow outward"')
+backward = arrow.replace('class="arrow"', 'class="arrow backward"')
 
 def url(p):
     return p['group']+'/'+p['id']+'/'
@@ -53,7 +56,7 @@ def rows(ids):
         p=projects[key]
         result+=f"""<a class="row" href="@/{url(p)}index.html"><span class="mono">{i:02}</span>
 <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">{icons[key]}</svg>
-<strong>{esc(p['name'])}</strong><small>{esc(p['summary'])}</small><i aria-hidden="true">↗</i></a>"""
+<strong>{esc(p['name'])}</strong><small>{esc(p['summary'])}</small>{outward}</a>"""
     return result
 def chapter(title,*paragraphs):
     return '<section class="chapter"><h2>'+esc(title)+'</h2><div class="copy">'+''.join('<p>'+esc(p)+'</p>' for p in paragraphs)+'</div></section>'
@@ -62,27 +65,36 @@ def mast(label,title,sub):
 def bar(title,link=''):
     return f'<div class="bar"><span>{title}</span>{link}</div>'
 def links(pairs):
-    return '<div class="links">'+''.join(f'<a href="{esc(href)}">{esc(name)} ↗</a>' for name,href in pairs)+'</div>' if pairs else ''
+    return '<div class="links">'+''.join(f'<a href="{esc(href)}">{esc(name)} {outward}</a>' for name,href in pairs)+'</div>' if pairs else ''
 def article(p,nxt):
     dest=p['group']
     impact=''.join(f'<li><strong>{esc(title)}</strong> {esc(detail)}</li>' for title,detail in p['impact'])
     return f"""<article class="story">
-<a class="back" href="@/{dest}/index.html">← Back to {dest}</a>
+<a class="back" href="@/{dest}/index.html">{backward} Back to {dest}</a>
 <h1>{esc(p['name'])}</h1>
+<div class="meta">{''.join('<span>'+esc(label)+'</span>' for label in p['context'])}</div>
 <p>{esc(p['intro'])}</p>
 <ul class="impact">{impact}</ul>
 {links(p['links'])}
 </article>
-<div class="end"><a href="@/work/index.html">All projects</a><a href="@/{url(nxt)}index.html">Next · {esc(nxt['name'])} →</a></div>"""
+<div class="end"><a href="@/work/index.html">All projects</a><a href="@/{url(nxt)}index.html">Next · {esc(nxt['name'])} {arrow}</a></div>"""
 def index(group):
     ids=[p['id'] for p in items if p['group']==group]
     return bar('Engineering' if group=='work' else 'Studio &amp; independent projects',f'<span>{len(ids):02}</span>')+rows(ids)
 pages={}
-pages['']=('Nami Shah · Engineering manager & founder','''<section class="hero"><div class="intro"><div class="eyebrow">9+ years in engineering &amp; security</div><h1>Nami Shah<span>.</span></h1>
-<p>Engineering manager at OpenZeppelin and founder of Third Origin. I started in cybersecurity and went on to lead blockchain projects from design to delivery.</p></div>'''+wave()+'</section>'+bar('Selected work',f'<a href="@/work/index.html">All projects ({len(items)}) →</a>')+rows(featured))
-pages['work/']=('All projects',mast(f'Work / {len(items)}','Projects','I led an engineering team at OpenZeppelin, delivering an institutional lending platform and open-source security tools. I also coordinated our work with the Ethereum Foundation on cross-chain settlement.')+index('work')+'<div class="space"></div>'+index('studio'))
-pages['studio/']=('Studio',mast('Third Origin & personal projects','Studio','I founded Third Origin to build developer tools and consumer apps. My independent work included SARA, a hackathon project that became Fluidkey’s official account recovery tool.')+index('studio')+'<div class="space"></div>'+links([('Visit Third Origin','https://thirdorigin.io/')]))
-pages['about/']=('About Nami',mast('Dubai, UAE','About me','I started in cybersecurity, testing how applications could fail. When I moved into financial software, I used that experience to design systems that could detect missed transactions and recover safely after interruptions.')+chapter('Engineering leadership','I joined OpenZeppelin as an Ethereum developer in 2021 and progressed through senior and lead roles to Development Manager in July 2025. I led an engineering team across multiple projects, working directly with clients to define requirements and set priorities. I also designed systems and wrote code alongside my team.')+chapter('Entrepreneurship','I co-founded App Maven and led client strategy, product delivery and financial operations. I later founded Third Origin to build consumer apps and developer tools. Through the studio, I also provided technical consulting to OpenZeppelin.')+links([('cv@nami.sh','mailto:cv@nami.sh'),('GitHub','https://github.com/shahnami'),('LinkedIn','https://linkedin.com/in/namis'),('CV (PDF)','https://cv.nami.sh/')]))
+pages['']=('Nami Shah · Development Manager & founder','''<section class="hero"><div class="intro"><div class="eyebrow">9+ years in engineering &amp; security</div><h1>Nami Shah<span>.</span></h1>
+<p>Development Manager at OpenZeppelin and founder of Third Origin. I went from testing software for security flaws to leading a team that built financial systems.</p></div>'''+wave()+'</section>'+bar('Selected work',f'<a href="@/work/index.html">All projects ({len(items)}) {arrow}</a>')+rows(featured))
+pages['work/']=('All projects',mast(f'Work / {len(items)}','Projects','I led the delivery of an institutional lending platform, built the first version of OpenZeppelin Monitor and coordinated engineering work with the Ethereum Foundation on cross-chain settlement.')+index('work')+'<div class="space"></div>'+index('studio'))
+pages['studio/']=('Studio',mast('Third Origin & personal projects','Studio','I founded Third Origin to build consumer apps and tools for engineers. My independent projects included SARA, a hackathon winner that Fluidkey adopted for account recovery.')+index('studio')+'<div class="space"></div>'+links([('Visit Third Origin','https://thirdorigin.io/')]))
+pages['about/']=('About Nami',
+    mast('Dubai, UAE','About me','I started in cybersecurity, testing how software could fail. Later, I built financial systems where a missed transaction or a duplicate payment could change someone’s balance.')
+    +chapter('Engineering leadership',
+        'I joined OpenZeppelin, now part of S&P Global Ratings, as a Full Stack Ethereum Developer in 2021. I earned three promotions in four years, becoming Development Manager in July 2025.',
+        'I led a team of up to three engineers across client projects. I led client calls, wrote technical designs, estimated delivery timelines and advised on staffing.')
+    +chapter('Independent work',
+        'I co-founded App Maven, a two-person UK software consultancy. I led web and mobile projects for startups and managed client relationships and finances.',
+        'I founded Third Origin as a solo studio for products I built in my own time. In January 2026, I switched to contracting with OpenZeppelin through the studio, with no change to my role.')
+    +links([('cv@nami.sh','mailto:cv@nami.sh'),('GitHub','https://github.com/shahnami'),('LinkedIn','https://linkedin.com/in/namis'),('CV (PDF)','https://cv.nami.sh/')]))
 for i,p in enumerate(items):
     pages[url(p)]=(p['name'],article(p,items[(i+1)%len(items)]))
 def header(route):
@@ -90,8 +102,8 @@ def header(route):
     for tab in ['work','studio','about']:
         current=' aria-current="page"' if route.startswith(tab+'/') else ''
         s+=f'<a href="@/{tab}/index.html"{current}>{tab.title()}</a>'
-    return s+'<a class="optional" href="mailto:cv@nami.sh">Contact</a><a class="cv" href="https://cv.nami.sh/">CV <span class="optional">PDF</span> ↗</a></nav>'
-footer='<footer><span>Dubai, UAE</span><a href="mailto:cv@nami.sh">cv@nami.sh ↗</a><a href="https://github.com/shahnami">GitHub ↗</a></footer>'
+    return s+f'<a class="optional" href="mailto:cv@nami.sh">Contact</a><a class="cv" href="https://cv.nami.sh/">CV <span class="optional">PDF</span> {outward}</a></nav>'
+footer=f'<footer><span>Dubai, UAE</span><a href="mailto:cv@nami.sh">cv@nami.sh {outward}</a><a href="https://github.com/shahnami">GitHub {outward}</a><a href="https://linkedin.com/in/namis">LinkedIn {outward}</a></footer>'
 for route,(title,body) in pages.items():
     output=out/route/'index.html'
     output.parent.mkdir(exist_ok=True,parents=True)
